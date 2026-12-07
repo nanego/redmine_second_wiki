@@ -38,5 +38,12 @@ Deface::Override.new :virtual_path => "wiki/edit",
       link = preview_project_wiki_page_path(:project_id => @project, :id => @page.title)
     end
 %>
+<% if respond_to?(:wiki_textarea_tag) %>
+<%# Newer Redmine renders the textarea and its toolbar with a single helper %>
+<%= wiki_textarea_tag 'content[text]', @text, :cols => 100, :rows => 25, :accesskey => accesskey(:edit),
+                       :data => {:auto_complete => true},
+                       :preview_url => link %>
+<% else %>
 <%= wikitoolbar_for 'content_text', link %>
+<% end %>
 PREVIEW_LINK
